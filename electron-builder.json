@@ -1,0 +1,2 @@
+{ "appId": "com.antikythera.mechanism", "productName": "Antikythera Mechanism", "electronVersion": "45.8.2", "directories": { "app": "app", "output": "dist", "buildResources": "build" }, "files": ["**/*"], "npmRebuild": false, "electronLanguages": ["en-US"],
+  "win": { "target": [{ "target": "portable", "arch": ["x64"] }], "icon": "build/icon.ico" }, "portable": { "artifactName": "Antikythera-Mechanism.exe" } }

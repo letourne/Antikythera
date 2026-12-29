@@ -1,0 +1,26 @@
+{
+  "name": "anti",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/engine.test.mjs",
+    "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=app/bundle.js",
+    "dist": "npm run build && electron-builder --win portable --config electron-builder.json"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "astronomy-engine": "^2.1.19",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.66.1"
+  },
+  "type": "module"
+}
