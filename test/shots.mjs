@@ -1,0 +1,13 @@
+import { chromium } from 'playwright-core'; import fs from 'node:fs';
+const which = process.argv.slice(2); fs.mkdirSync('/tmp/shots', { recursive: true });
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox', '--allow-file-access-from-files'] });
+const p = await b.newPage({ viewport: { width: 1440, height: 860 } }); p.on('console', m => { if (m.type() !== 'debug') console.log('[c]', m.text().slice(0, 300)); }); p.on('pageerror', e => console.log('[err]', e.message));
+await p.addInitScript(() => { let t = 1000; performance.now = () => t; window.__adv = (ms, n = 1) => { for (let i = 0; i < n; i++) { t += ms / n; } }; localStorage.setItem('ak.seen', 'true'); });
+await p.goto('file:///root/anti/app/index.html#manual');
+const S = { en: `document.querySelector('#lang [data-v=english]').click();A.setView('front')`, endial: `A.setView('front');A.S.cam.p1.set(0,0,27);`, enup: `A.setView('back');A.S.cam.p1.set(0,0,-22);A.S.cam.t1.set(0,7.7,-3)`, enlow: `A.setView('back');A.S.cam.p1.set(0,0,-24);A.S.cam.t1.set(0,-7.7,-3)`, gr: `document.querySelector('#lang [data-v=greek]').click();A.setView('front')`, // each: script run before settling
+  front: `A.setView('front')`, start: `0`, dial: `A.setView('front');A.S.cam.p1.set(0,0,25)`, back: `A.setView('back')`, gears: `A.setView('gears')`, apart: `A.setView('apart')`, moon: `A.follow('moon')`, survive: `A.setView('gears');document.querySelector('#survivors').click()`, old: `document.querySelector('#survivors').click();document.querySelector('#old').click()`,
+  oldfront: `A.setView('front')`, today: `document.querySelector('#old').click();document.querySelector('#today').click()`, quests: `A.openSheet('quests')`, about: `A.openSheet('about')`, pin: `A.openSheet(null);A.setView('apart');A.selectGear('k2');A.S.cam.p1.set(-3,8,-26);A.S.cam.t1.set(1.6,2.4,-5)`, backup: `A.setView('back');A.S.cam.p1.set(0,0,-30);A.S.cam.t1.set(0,7.7,-3)`, backlow: `A.setView('back');A.S.cam.p1.set(0,0,-30);A.S.cam.t1.set(0,-7.7,-3)`, mars: `A.follow('mars')` };
+for (const k in S) { if (which.length && !which.includes(k)) continue; const t0 = Date.now();
+  await p.evaluate(s => { const A = window.__app, r = A.renderer.render; A.renderer.render = () => {}; (0, eval)('var A=window.__app;' + s); for (let i = 0; i < 90; i++) { __adv(50); A.frame(performance.now()); } A.renderer.render = r; __adv(50); A.frame(performance.now()); }, S[k]);
+  await p.screenshot({ path: `/tmp/shots/${k}.jpg`, type: 'jpeg', quality: 85 }); console.log(k, Date.now() - t0); }
+await b.close();

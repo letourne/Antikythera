@@ -1,0 +1,1 @@
+{ "name": "antikythera-mechanism", "productName": "Antikythera Mechanism", "version": "1.2.0", "description": "Interactive 3D Antikythera mechanism", "author": "Antikythera Mechanism project", "main": "main.cjs" }

@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Antikythera Mechanism</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="view" tabindex="0" aria-label="3D model of the Antikythera mechanism"></canvas>
+<header><h1>Antikythera Mechanism</h1><div class="seg" id="views"></div></header>
+<nav id="menu"><button data-open="tour">Tour</button><button data-open="quests">Challenges <b id="qn"></b></button><button data-open="about">About</button><button id="sound" aria-pressed="true">Sound on</button><button id="full">Full screen</button></nav>
+<aside id="tools" class="panel">
+ <label class="row">Pull it apart<input type="range" id="explode" min="0" max="1" step=".001" value="0"></label>
+ <div class="lab">Case</div><div class="seg" id="case"><button data-v="closed">Closed</button><button data-v="glass">Glass</button><button data-v="open">Off</button></div>
+ <div class="lab">Words on the machine</div><div class="seg" id="lang"><button data-v="greek">Greek</button><button data-v="english">English</button></div>
+ <label class="chk"><input type="checkbox" id="survivors">Only the gears that survived</label>
+ <label class="chk"><input type="checkbox" id="old">2,000 years under the sea</label>
+ <label class="chk"><input type="checkbox" id="real">Mark the real sky</label>
+ <div class="lab">Follow one gear train</div><div id="trains"></div>
+</aside>
+<aside id="reads" class="panel"><div id="date"></div><dl id="rd"></dl></aside>
+<section id="info" class="panel" hidden></section>
+<section id="sheet" class="panel" hidden></section>
+<div id="toast" role="status" aria-live="polite"></div><div id="tip" hidden></div>
+<footer>
+ <div class="speed"><button id="rew" title="Run backwards">◀</button><button id="stop" title="Stop (Space)">■</button><button id="play" title="Run forwards (Space)">▶</button>
+ <label>Speed<input type="range" id="speed" min="0" max="1" step=".01" value=".45"><output id="spv"></output></label></div>
+ <div id="knobwrap"><canvas id="knob" width="240" height="240" tabindex="0" role="slider" aria-label="Crank. Drag round, or use the arrow keys" aria-valuenow="0"></canvas><span>Turn the crank</span></div>
+ <form id="jump"><label>Go to<input id="jy" size="5" inputmode="numeric" aria-label="Year"><select id="je" aria-label="Era"><option>BC</option><option>AD</option></select></label><button>Go</button><button type="button" id="today">Today</button><button type="button" id="epoch">205 BC</button></form>
+</footer>
+<script src="bundle.js"></script></body></html>

@@ -1,0 +1,2 @@
+{ "appId": "com.antikythera.mechanism", "productName": "Antikythera Mechanism", "directories": { "app": "app", "output": "dist-mac", "buildResources": "build" }, "files": ["**/*"], "npmRebuild": false, "electronLanguages": ["en"],
+  "mac": { "target": ["dir"], "icon": "build/icon.png", "identity": null, "category": "public.app-category.education" } }
